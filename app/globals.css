@@ -152,3 +152,199 @@ body {
     @apply font-sans;
   }
 }
+/*
+ * Section background glows. Each layer overhangs its section by
+ * --glow-bleed above and below, and fades out over that overhang, so glows
+ * drift into neighbouring sections instead of stopping at a hard edge.
+ * Stops follow a smoothstep curve so there's no visible ring where they end.
+ */
+.section-glow {
+  --glow-bleed: 16rem;
+  position: absolute;
+  inset: calc(-1 * var(--glow-bleed)) 0;
+  z-index: -10;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--glow-bleed), #000 calc(100% - var(--glow-bleed)), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--glow-bleed), #000 calc(100% - var(--glow-bleed)), transparent);
+}
+
+/* The hero sits at the top of the page, so only fade its bottom. */
+.section-glow-hero {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--glow-bleed)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--glow-bleed)), transparent);
+}
+
+.section-glow-hero {
+  background-image:
+    radial-gradient(circle 40rem at 100% var(--glow-bleed),
+      rgba(255, 140, 0, 0.2) 0%,
+      rgba(255, 140, 0, 0.1944) 10%,
+      rgba(255, 140, 0, 0.1792) 20%,
+      rgba(255, 140, 0, 0.1568) 30%,
+      rgba(255, 140, 0, 0.1296) 40%,
+      rgba(255, 140, 0, 0.1) 50%,
+      rgba(255, 140, 0, 0.0704) 60%,
+      rgba(255, 140, 0, 0.0432) 70%,
+      rgba(255, 140, 0, 0.0208) 80%,
+      rgba(255, 140, 0, 0.0056) 90%,
+      rgba(255, 140, 0, 0.0) 100%),
+    radial-gradient(circle 26rem at 0% calc(100% - var(--glow-bleed)),
+      rgba(15, 23, 42, 0.06) 0%,
+      rgba(15, 23, 42, 0.0583) 10%,
+      rgba(15, 23, 42, 0.0538) 20%,
+      rgba(15, 23, 42, 0.047) 30%,
+      rgba(15, 23, 42, 0.0389) 40%,
+      rgba(15, 23, 42, 0.03) 50%,
+      rgba(15, 23, 42, 0.0211) 60%,
+      rgba(15, 23, 42, 0.013) 70%,
+      rgba(15, 23, 42, 0.0062) 80%,
+      rgba(15, 23, 42, 0.0017) 90%,
+      rgba(15, 23, 42, 0.0) 100%);
+}
+
+.dark .section-glow-hero {
+  background-image:
+    radial-gradient(circle 40rem at 100% var(--glow-bleed),
+      rgba(255, 140, 0, 0.35) 0%,
+      rgba(255, 140, 0, 0.3402) 10%,
+      rgba(255, 140, 0, 0.3136) 20%,
+      rgba(255, 140, 0, 0.2744) 30%,
+      rgba(255, 140, 0, 0.2268) 40%,
+      rgba(255, 140, 0, 0.175) 50%,
+      rgba(255, 140, 0, 0.1232) 60%,
+      rgba(255, 140, 0, 0.0756) 70%,
+      rgba(255, 140, 0, 0.0364) 80%,
+      rgba(255, 140, 0, 0.0098) 90%,
+      rgba(255, 140, 0, 0.0) 100%),
+    radial-gradient(circle 26rem at 0% calc(100% - var(--glow-bleed)),
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.0778) 10%,
+      rgba(255, 255, 255, 0.0717) 20%,
+      rgba(255, 255, 255, 0.0627) 30%,
+      rgba(255, 255, 255, 0.0518) 40%,
+      rgba(255, 255, 255, 0.04) 50%,
+      rgba(255, 255, 255, 0.0282) 60%,
+      rgba(255, 255, 255, 0.0173) 70%,
+      rgba(255, 255, 255, 0.0083) 80%,
+      rgba(255, 255, 255, 0.0022) 90%,
+      rgba(255, 255, 255, 0.0) 100%);
+}
+
+.section-glow-projects {
+  background-image:
+    radial-gradient(circle 34rem at 80% var(--glow-bleed),
+      rgba(255, 140, 0, 0.18) 0%,
+      rgba(255, 140, 0, 0.175) 10%,
+      rgba(255, 140, 0, 0.1613) 20%,
+      rgba(255, 140, 0, 0.1411) 30%,
+      rgba(255, 140, 0, 0.1166) 40%,
+      rgba(255, 140, 0, 0.09) 50%,
+      rgba(255, 140, 0, 0.0634) 60%,
+      rgba(255, 140, 0, 0.0389) 70%,
+      rgba(255, 140, 0, 0.0187) 80%,
+      rgba(255, 140, 0, 0.005) 90%,
+      rgba(255, 140, 0, 0.0) 100%),
+    radial-gradient(circle 26rem at 10% calc(var(--glow-bleed) + (100% - 2 * var(--glow-bleed)) * 0.45),
+      rgba(56, 189, 248, 0.12) 0%,
+      rgba(56, 189, 248, 0.1166) 10%,
+      rgba(56, 189, 248, 0.1075) 20%,
+      rgba(56, 189, 248, 0.0941) 30%,
+      rgba(56, 189, 248, 0.0778) 40%,
+      rgba(56, 189, 248, 0.06) 50%,
+      rgba(56, 189, 248, 0.0422) 60%,
+      rgba(56, 189, 248, 0.0259) 70%,
+      rgba(56, 189, 248, 0.0125) 80%,
+      rgba(56, 189, 248, 0.0034) 90%,
+      rgba(56, 189, 248, 0.0) 100%);
+}
+
+.dark .section-glow-projects {
+  background-image:
+    radial-gradient(circle 34rem at 80% var(--glow-bleed),
+      rgba(255, 140, 0, 0.22) 0%,
+      rgba(255, 140, 0, 0.2138) 10%,
+      rgba(255, 140, 0, 0.1971) 20%,
+      rgba(255, 140, 0, 0.1725) 30%,
+      rgba(255, 140, 0, 0.1426) 40%,
+      rgba(255, 140, 0, 0.11) 50%,
+      rgba(255, 140, 0, 0.0774) 60%,
+      rgba(255, 140, 0, 0.0475) 70%,
+      rgba(255, 140, 0, 0.0229) 80%,
+      rgba(255, 140, 0, 0.0062) 90%,
+      rgba(255, 140, 0, 0.0) 100%),
+    radial-gradient(circle 26rem at 10% calc(var(--glow-bleed) + (100% - 2 * var(--glow-bleed)) * 0.45),
+      rgba(56, 189, 248, 0.1) 0%,
+      rgba(56, 189, 248, 0.0972) 10%,
+      rgba(56, 189, 248, 0.0896) 20%,
+      rgba(56, 189, 248, 0.0784) 30%,
+      rgba(56, 189, 248, 0.0648) 40%,
+      rgba(56, 189, 248, 0.05) 50%,
+      rgba(56, 189, 248, 0.0352) 60%,
+      rgba(56, 189, 248, 0.0216) 70%,
+      rgba(56, 189, 248, 0.0104) 80%,
+      rgba(56, 189, 248, 0.0028) 90%,
+      rgba(56, 189, 248, 0.0) 100%);
+}
+
+.section-glow-contact {
+  background-image:
+    radial-gradient(circle 28rem at 10% calc(var(--glow-bleed) + (100% - 2 * var(--glow-bleed)) * 0.2),
+      rgba(255, 140, 0, 0.2) 0%,
+      rgba(255, 140, 0, 0.1944) 10%,
+      rgba(255, 140, 0, 0.1792) 20%,
+      rgba(255, 140, 0, 0.1568) 30%,
+      rgba(255, 140, 0, 0.1296) 40%,
+      rgba(255, 140, 0, 0.1) 50%,
+      rgba(255, 140, 0, 0.0704) 60%,
+      rgba(255, 140, 0, 0.0432) 70%,
+      rgba(255, 140, 0, 0.0208) 80%,
+      rgba(255, 140, 0, 0.0056) 90%,
+      rgba(255, 140, 0, 0.0) 100%),
+    radial-gradient(circle 24rem at 90% calc(var(--glow-bleed) + (100% - 2 * var(--glow-bleed)) * 0.9),
+      rgba(56, 189, 248, 0.14) 0%,
+      rgba(56, 189, 248, 0.1361) 10%,
+      rgba(56, 189, 248, 0.1254) 20%,
+      rgba(56, 189, 248, 0.1098) 30%,
+      rgba(56, 189, 248, 0.0907) 40%,
+      rgba(56, 189, 248, 0.07) 50%,
+      rgba(56, 189, 248, 0.0493) 60%,
+      rgba(56, 189, 248, 0.0302) 70%,
+      rgba(56, 189, 248, 0.0146) 80%,
+      rgba(56, 189, 248, 0.0039) 90%,
+      rgba(56, 189, 248, 0.0) 100%);
+}
+
+.dark .section-glow-contact {
+  background-image:
+    radial-gradient(circle 28rem at 10% calc(var(--glow-bleed) + (100% - 2 * var(--glow-bleed)) * 0.2),
+      rgba(255, 140, 0, 0.25) 0%,
+      rgba(255, 140, 0, 0.243) 10%,
+      rgba(255, 140, 0, 0.224) 20%,
+      rgba(255, 140, 0, 0.196) 30%,
+      rgba(255, 140, 0, 0.162) 40%,
+      rgba(255, 140, 0, 0.125) 50%,
+      rgba(255, 140, 0, 0.088) 60%,
+      rgba(255, 140, 0, 0.054) 70%,
+      rgba(255, 140, 0, 0.026) 80%,
+      rgba(255, 140, 0, 0.007) 90%,
+      rgba(255, 140, 0, 0.0) 100%),
+    radial-gradient(circle 24rem at 90% calc(var(--glow-bleed) + (100% - 2 * var(--glow-bleed)) * 0.9),
+      rgba(56, 189, 248, 0.12) 0%,
+      rgba(56, 189, 248, 0.1166) 10%,
+      rgba(56, 189, 248, 0.1075) 20%,
+      rgba(56, 189, 248, 0.0941) 30%,
+      rgba(56, 189, 248, 0.0778) 40%,
+      rgba(56, 189, 248, 0.06) 50%,
+      rgba(56, 189, 248, 0.0422) 60%,
+      rgba(56, 189, 248, 0.0259) 70%,
+      rgba(56, 189, 248, 0.0125) 80%,
+      rgba(56, 189, 248, 0.0034) 90%,
+      rgba(56, 189, 248, 0.0) 100%);
+}
+
+/* Theme switch: the new theme is revealed by a growing circle (see ThemeToggle). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

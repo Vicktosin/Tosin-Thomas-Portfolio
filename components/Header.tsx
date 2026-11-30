@@ -2,11 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, Menu, Moon, Sparkles, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
+import { ArrowUpRight, Menu, Sparkles } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
+import ThemeToggle from "@/components/ThemeToggle";
 import {
   Sheet,
   SheetContent,
@@ -22,14 +22,8 @@ const navItems = [
 ];
 
 const Header = () => {
-  const { resolvedTheme, setTheme } = useTheme();
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [scrollProgress, setScrollProgress] = React.useState(0);
-  const mounted = React.useSyncExternalStore(
-    () => () => undefined,
-    () => true,
-    () => false,
-  );
 
   React.useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
@@ -69,8 +63,6 @@ const Header = () => {
     };
   }, []);
 
-  const isDark = mounted ? resolvedTheme === "dark" : true;
-
   return (
     <header
       className={cn(
@@ -98,23 +90,7 @@ const Header = () => {
           </Link>
 
           <div className="flex items-center gap-2 md:hidden">
-            <button
-              type="button"
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-              className={cn(
-                "inline-flex h-9 w-9 items-center justify-center rounded-full border shadow-sm transition-colors",
-                isScrolled
-                  ? "border-slate-200 bg-slate-50 text-slate-900"
-                  : "border-border/70 bg-background/80 text-foreground",
-              )}
-              aria-label="Toggle color theme"
-            >
-              {isDark ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )}
-            </button>
+            <ThemeToggle size="sm" />
 
             <Sheet>
               <SheetTrigger
@@ -187,23 +163,7 @@ const Header = () => {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <button
-            type="button"
-            onClick={() => setTheme(isDark ? "light" : "dark")}
-            className={cn(
-              "inline-flex h-10 items-center gap-2 rounded-full border px-3 py-2 text-sm font-medium shadow-sm transition-colors",
-              isScrolled
-                ? "border-slate-200 bg-slate-50 text-slate-900"
-                : "border-border/70 bg-background/80 text-foreground",
-            )}
-            aria-label="Toggle color theme"
-          >
-            {isDark ? (
-              <Sun className="h-4 w-4" />
-            ) : (
-              <Moon className="h-4 w-4" />
-            )}
-          </button>
+          <ThemeToggle />
 
           <Link
             href="/#"

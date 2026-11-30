@@ -12,6 +12,8 @@ import {
   siWordpress,
 } from "simple-icons";
 
+import StackingCards from "@/components/StackingCards";
+
 const services = [
   {
     number: "01",
@@ -78,7 +80,7 @@ export default function WhatIDo() {
   return (
     <section
       id="about"
-      className="relative w-full overflow-hidden bg-[rgba(255,255,255,0)] px-6 py-20 sm:py-28 dark:bg-transparent"
+      className="relative w-full overflow-x-clip bg-[rgba(255,255,255,0)] px-6 py-20 sm:py-28 dark:bg-transparent"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
@@ -96,7 +98,7 @@ export default function WhatIDo() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-4">
+        <StackingCards>
           {services.map((service) => {
             const Icon = service.icon;
             const colors =
@@ -105,7 +107,7 @@ export default function WhatIDo() {
             return (
               <article
                 key={service.number}
-                className="group relative overflow-hidden rounded-[28px] border border-orange-950/10 bg-white/90 shadow-[0_16px_50px_rgba(120,53,15,0.08)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/25 hover:shadow-[0_22px_60px_rgba(120,53,15,0.14)] dark:border-white/10 dark:bg-white/[0.045] dark:shadow-[0_16px_50px_rgba(0,0,0,0.18)] dark:hover:border-white/20 dark:hover:shadow-[0_22px_60px_rgba(0,0,0,0.3)]"
+                className="group relative overflow-hidden rounded-[28px] border border-orange-950/10 bg-white shadow-[0_-8px_30px_rgba(120,53,15,0.08),0_16px_50px_rgba(120,53,15,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/25 hover:shadow-[0_22px_60px_rgba(120,53,15,0.14)] dark:border-white/10 dark:bg-[#161618] dark:shadow-[0_-12px_40px_rgba(0,0,0,0.35)] dark:hover:border-white/20 dark:hover:shadow-[0_22px_60px_rgba(0,0,0,0.3)]"
               >
                 <div
                   className={`absolute inset-y-0 left-0 w-1 ${colors.line}`}
@@ -166,7 +168,7 @@ export default function WhatIDo() {
               </article>
             );
           })}
-        </div>
+        </StackingCards>
       </div>
     </section>
   );
