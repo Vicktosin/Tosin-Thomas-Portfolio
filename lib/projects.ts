@@ -631,6 +631,62 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "Next.js Image", "Cloudflare"],
   },
   {
+    slug: "databliz",
+    title: "Databliz",
+    types: ["Frontend"],
+    year: "2026",
+    summary:
+      "The website for a process intelligence consultancy, with an animated orbit hero, scroll-reveal sections, a blog powered by WordPress and a spam-protected contact form.",
+    context: "Databliz, process intelligence consultancy",
+    role: "Built the site end to end, including the contact API and the WordPress blog",
+    tags: ["Next.js", "Headless WordPress", "Tailwind", "SEO"],
+    accent: "blue",
+    codeNote: privateCode,
+    media: {
+      type: "image",
+      src: "/projects/databliz.png",
+      alt: "Databliz home page with service icons orbiting a glowing hand",
+    },
+    problem:
+      "Databliz helps organisations find out where work slows down, then fixes it with process analysis, simulation and automation. That is hard to picture, so the site had to explain it simply, earn trust with real client names and turn visitors into consultation bookings. The team also wanted to keep writing articles in WordPress, which they already knew.",
+    built: [
+      "Home, About, Solutions and Contact pages, including a client logo strip and the five-step method: Discover, Diagnose, Design & Simulate, Implement and Monitor.",
+      "A hero where four service icons orbit a glowing hand, positioned with JavaScript so the orbit stays on the orb on phones, tablets and desktops.",
+      "A blog that pulls posts, featured images, authors and categories from WordPress through its REST API, with numbered pagination.",
+      "A contact form backed by a Next.js API route that emails the team through Resend, with replies going straight to the sender.",
+      "A branded loading animation, scroll-reveal sections, a Chatbase AI assistant and Google Analytics.",
+      "SEO groundwork: metadata for each page, Organization and WebSite structured data, and generated sitemap and robots files.",
+    ],
+    highlights: [
+      {
+        title: "Spam protection without a captcha",
+        body: "The contact route pairs a hidden honeypot field with a rate limit stored in Upstash Redis: one message every 10 seconds and five an hour per visitor. Without Redis, as in local development, it falls back to an in-memory limiter.",
+      },
+      {
+        title: "A blog that fails gracefully",
+        body: "Every WordPress request reports whether it worked, found no posts, or couldn't reach the server, and the blog shows a matching message instead of breaking. A page number that doesn't exist sends the visitor back to page one.",
+      },
+      {
+        title: "An orbit that fits every screen",
+        body: "The hero waits for the artwork to load, measures it, then sets the orbit's centre and radius from the image itself. A ResizeObserver repeats this when the layout changes, and the fixed background is limited to large screens so phones and tablets scroll smoothly.",
+      },
+      {
+        title: "Third-party scripts kept out of the way",
+        body: "The Chatbase assistant only loads after the page has finished loading, and any calls made before then are queued. The loader also shortens itself for visitors who have asked for reduced motion.",
+      },
+    ],
+    stats: [],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "WordPress REST API",
+      "Resend",
+      "Upstash Redis",
+    ],
+  },
+  {
     slug: "site-fixer-mcp",
     title: "Site Fixer MCP",
     types: ["WordPress"],
@@ -728,7 +784,13 @@ export const projects: Project[] = [
     role: "Front-end build",
     tags: ["Next.js", "i18n", "Canvas", "Static export"],
     accent: "pink",
+    liveUrl: "https://easystartnig.com",
     codeNote: privateCode,
+    media: {
+      type: "image",
+      src: "/projects/easystart-nigeria.png",
+      alt: "EasyStart Nigeria home page: Your business. New market. Easy start.",
+    },
     problem:
       "Investors coming from abroad, including Chinese-speaking clients, need to trust a firm before handing over company registration, compliance and expatriate paperwork. The page had to make that case clearly in two languages.",
     built: [
